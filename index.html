@@ -140,6 +140,7 @@
                         <li><a href="#synergy" class="nav-item">Synergy</a></li>
                         <li><a href="#about" class="nav-item">Why Us</a></li>
                         <li><a href="#reviews" class="nav-item">Reviews</a></li>
+                        <li><a href="#gallery" class="nav-item">Gallery</a></li>
                         <li><a href="#faq" class="nav-item">FAQ</a></li>
                         <li><a href="#contact" class="nav-item">Contact</a></li>
                     </ul>
@@ -502,7 +503,8 @@
                         <ul class="synergy-features">
                             <li><i class="fa-solid fa-circle-check"></i> 33+ Years Clinical &amp; Academic Leadership</li>
                             <li><i class="fa-solid fa-circle-check"></i> Certified Dental Implantologist</li>
-                            <li><i class="fa-solid fa-circle-check"></i> Advanced Laser Periodontal Therapies</li>
+                            <li><i class="fa-solid fa-circle-check"></i> Advanced Periodontal Surgeries and Recession Therapy, Periodontal Regeneration, Modern Dental Implant Procedures, Immediate Loading Protocols</li>
+                            <li><i class="fa-solid fa-circle-check"></i> Immediate and Delayed Loading Protocol</li>
                             <li><i class="fa-solid fa-circle-check"></i> Bone Grafting, GBR &amp; Sinus Lift Procedure</li>
                         </ul>
                         <div class="synergy-card-action">
@@ -664,6 +666,71 @@
             </div>
         </div>
     </section>
+
+    <!-- Gallery Section -->
+    <section id="gallery" class="gallery-section section-padding">
+        <div class="container">
+            <div class="section-header gallery-header animate-up">
+                <span class="section-tag">Clinical Moments</span>
+                <h2>Inside Srinivasa Dental Clinic</h2>
+                <p>Precision dentistry, compassionate specialists, and dedicated clinical care in action.</p>
+            </div>
+
+            <div class="gallery-bento-grid" id="clinic-gallery-grid">
+                <!-- 1. Lead Doctors Portrait (Wide Landscape) -->
+                <div class="gallery-item gallery-card-wide animate-up">
+                    <img src="assets/gallery-doctors-duo.jpg" alt="Dr. P. Sheshadri &amp; Dr. R. Vatsala – Srinivasa Dental Clinic" data-caption="Dr. P. Sheshadri &amp; Dr. R. Vatsala — Senior Specialists Leading Care Together" class="gallery-focus-duo">
+                    <span class="gallery-tag-pill"><i class="fa-solid fa-user-doctor"></i> Lead Specialists</span>
+                    <span class="gallery-zoom-icon"><i class="fa-solid fa-expand"></i></span>
+                </div>
+
+                <!-- 2. Full Clinical & Assisting Team (Wide Landscape) -->
+                <div class="gallery-item gallery-card-wide animate-up">
+                    <img src="assets/gallery-clinic-team.jpg" alt="Srinivasa Dental Clinic Specialists and Clinical Team" data-caption="Our Dedicated Specialists &amp; Clinical Care Team" class="gallery-focus-team">
+                    <span class="gallery-tag-pill"><i class="fa-solid fa-users"></i> Clinical Team</span>
+                    <span class="gallery-zoom-icon"><i class="fa-solid fa-expand"></i></span>
+                </div>
+
+                <!-- 3. Dr. P. Sheshadri Precision Procedure (Portrait) -->
+                <div class="gallery-item gallery-card-tall animate-up">
+                    <img src="assets/gallery-sheshadri-care.jpg" alt="Dr. P. Sheshadri performing precision surgical procedure with dental loupes" data-caption="Dr. P. Sheshadri — Micro-Precision Surgical &amp; Implant Care" class="gallery-focus-top">
+                    <span class="gallery-tag-pill"><i class="fa-solid fa-microscope"></i> Precision Care</span>
+                    <span class="gallery-zoom-icon"><i class="fa-solid fa-expand"></i></span>
+                </div>
+
+                <!-- 4. Collaborative Chairside Treatment (Feature Landscape) -->
+                <div class="gallery-item gallery-card-feature animate-up">
+                    <img src="assets/gallery-assisted-care.jpg" alt="Dr. R. Vatsala &amp; Clinical Assistant performing chairside dental treatment" data-caption="Collaborative Four-Handed Chairside Dentistry for Gentle Patient Comfort" class="gallery-focus-chairside">
+                    <span class="gallery-tag-pill"><i class="fa-solid fa-hand-holding-medical"></i> Chairside Care</span>
+                    <span class="gallery-zoom-icon"><i class="fa-solid fa-expand"></i></span>
+                </div>
+
+                <!-- 5. Dr. R. Vatsala Clinical Care (Portrait) -->
+                <div class="gallery-item gallery-card-tall animate-up">
+                    <img src="assets/gallery-vatsala-care.jpg" alt="Dr. R. Vatsala delivering restorative dental care" data-caption="Dr. R. Vatsala — Gentle Endodontic &amp; Restorative Care" class="gallery-focus-top">
+                    <span class="gallery-tag-pill"><i class="fa-solid fa-tooth"></i> Restorative Care</span>
+                    <span class="gallery-zoom-icon"><i class="fa-solid fa-expand"></i></span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Gallery Lightbox Modal -->
+    <div id="gallery-lightbox" class="gallery-lightbox" aria-hidden="true" role="dialog" aria-label="Gallery Image Preview">
+        <button type="button" class="lightbox-close" id="lightbox-close" aria-label="Close Preview">
+            <i class="fa-solid fa-xmark"></i>
+        </button>
+        <button type="button" class="lightbox-nav lightbox-prev" id="lightbox-prev" aria-label="Previous Image">
+            <i class="fa-solid fa-chevron-left"></i>
+        </button>
+        <div class="lightbox-content">
+            <img id="lightbox-img" src="" alt="Gallery Preview">
+            <p id="lightbox-caption" class="lightbox-caption"></p>
+        </div>
+        <button type="button" class="lightbox-nav lightbox-next" id="lightbox-next" aria-label="Next Image">
+            <i class="fa-solid fa-chevron-right"></i>
+        </button>
+    </div>
 
     <!-- FAQ Section -->
     <section id="faq" class="faq-section section-padding">

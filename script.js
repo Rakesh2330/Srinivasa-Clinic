@@ -178,8 +178,67 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     }, observerOptions);
 
-    const animatedElements = document.querySelectorAll('.animate-up, .animate-fade, .service-box, .facility-card, .review-card');
+    const animatedElements = document.querySelectorAll('.animate-up, .animate-fade, .service-box, .facility-card, .review-card, .gallery-item');
     animatedElements.forEach(el => observer.observe(el));
+
+    // 6.5 Gallery Lightbox Preview
+    const galleryGrid = document.getElementById('clinic-gallery-grid');
+    const lightbox = document.getElementById('gallery-lightbox');
+    if (galleryGrid && lightbox) {
+        const lightboxImg = document.getElementById('lightbox-img');
+        const lightboxCaption = document.getElementById('lightbox-caption');
+        const closeBtn = document.getElementById('lightbox-close');
+        const prevBtn = document.getElementById('lightbox-prev');
+        const nextBtn = document.getElementById('lightbox-next');
+        let activeGalleryIndex = 0;
+
+        function getGalleryImages() {
+            return Array.from(galleryGrid.querySelectorAll('.gallery-item:not(.gallery-placeholder) img'));
+        }
+
+        function openLightbox(index) {
+            const imgs = getGalleryImages();
+            if (!imgs.length) return;
+            activeGalleryIndex = (index + imgs.length) % imgs.length;
+            const targetImg = imgs[activeGalleryIndex];
+            lightboxImg.src = targetImg.src;
+            lightboxImg.alt = targetImg.alt || 'Gallery Preview';
+            lightboxCaption.textContent = targetImg.getAttribute('data-caption') || targetImg.alt || '';
+            lightbox.classList.add('open');
+            lightbox.setAttribute('aria-hidden', 'false');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeLightbox() {
+            lightbox.classList.remove('open');
+            lightbox.setAttribute('aria-hidden', 'true');
+            document.body.style.overflow = '';
+        }
+
+        galleryGrid.addEventListener('click', (e) => {
+            const item = e.target.closest('.gallery-item:not(.gallery-placeholder)');
+            if (!item) return;
+            const imgs = getGalleryImages();
+            const clickedImg = item.querySelector('img');
+            const idx = imgs.indexOf(clickedImg);
+            if (idx !== -1) openLightbox(idx);
+        });
+
+        if (closeBtn) closeBtn.addEventListener('click', closeLightbox);
+        if (prevBtn) prevBtn.addEventListener('click', () => openLightbox(activeGalleryIndex - 1));
+        if (nextBtn) nextBtn.addEventListener('click', () => openLightbox(activeGalleryIndex + 1));
+
+        lightbox.addEventListener('click', (e) => {
+            if (e.target === lightbox) closeLightbox();
+        });
+
+        document.addEventListener('keydown', (e) => {
+            if (!lightbox.classList.contains('open')) return;
+            if (e.key === 'Escape') closeLightbox();
+            if (e.key === 'ArrowLeft') openLightbox(activeGalleryIndex - 1);
+            if (e.key === 'ArrowRight') openLightbox(activeGalleryIndex + 1);
+        });
+    }
 
     // 7. Clinical Concierge Booking Form Handling
     if (appointmentForm) {
